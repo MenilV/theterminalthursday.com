@@ -24,7 +24,7 @@ const llmsTxt = `# The Terminal Thursday
 
 > A weekly serial homage to the open-source projects, tools, and maintainers forming the bedrock of the modern web.
 
-A newsletter by Menil Vukovic, published every Thursday. Each issue below links to its full text as Markdown; the web page for an issue is the same URL without \`.md\` (for example \`https://theterminalthursday.com/archive/${posts[0]?.id ?? '001'}\`).
+A newsletter by Menil Vukovic, published every Thursday. Each issue below links to its full text as Markdown; the web page for an issue is the same URL without \`.md\` (for example <https://theterminalthursday.com/archive/${posts[0]?.id ?? '001'}>).
 
 ## Issues
 
