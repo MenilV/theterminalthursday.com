@@ -64,7 +64,10 @@ const markdownResponse = async (request, asset, canonical) => {
   return new Response(request.method === 'HEAD' ? null : text, { status: 200, headers });
 };
 
-export async function onRequest({ request, env, next }) {
+export async function onRequest(context) {
+  // Fail open: if anything below throws, Pages serves the static asset instead of a 500
+  context.passThroughOnException();
+  const { request, env, next } = context;
   const markdown = markdownFor(new URL(request.url).pathname);
   if (!markdown) return next();
 
