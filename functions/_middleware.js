@@ -36,15 +36,15 @@ const parseAccept = (header) => {
   return ranges;
 };
 
-// Markdown only when the client names text/markdown and prefers it to HTML: a higher q
-// than text/html, or, when text/html isn't listed, at least the q of the wildcard that
-// covers it. So "text/markdown" and "text/markdown, */*" get Markdown, while "*/*",
-// browser headers and a tie with a listed text/html get HTML.
+// Markdown only when the client names text/markdown with at least the q of text/html,
+// or, when text/html isn't listed, of the wildcard that covers it. Browsers never name
+// text/markdown, so a tie goes to Markdown: agents often send "text/markdown, text/html".
+// "*/*", browser headers and "text/html, text/markdown;q=0.5" get HTML.
 const prefersMarkdown = (accept) => {
   const ranges = parseAccept(accept);
   const markdown = ranges.get('text/markdown') ?? 0;
   if (markdown === 0) return false;
-  if (ranges.has('text/html')) return markdown > ranges.get('text/html');
+  if (ranges.has('text/html')) return markdown >= ranges.get('text/html');
   return markdown >= (ranges.get('text/*') ?? ranges.get('*/*') ?? 0);
 };
 
@@ -59,7 +59,7 @@ const markdownResponse = async (request, asset, canonical) => {
   headers.append('Vary', 'Accept');
   headers.set('x-markdown-tokens', String(Math.ceil(text.length / 4)));
   // Same terms as robots.txt (Cloudflare's own converter would say ai-train=yes)
-  headers.set('Content-Signal', 'search=yes, ai-input=yes, ai-train=no');
+  headers.set('Content-Signal', 'search=yes, ai-input=yes, ai-train=no, use=reference');
   headers.set('Link', `<${canonical}>; rel="canonical"`);
   return new Response(request.method === 'HEAD' ? null : text, { status: 200, headers });
 };
