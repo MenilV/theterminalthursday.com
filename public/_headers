@@ -12,3 +12,8 @@
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Each issue's Markdown copy (linked from llms.txt) is the same text as its web page.
+# Point search engines at the page, so the .md isn't reported as a duplicate.
+/archive/:id.md
+  Link: <https://theterminalthursday.com/archive/:id>; rel="canonical"
