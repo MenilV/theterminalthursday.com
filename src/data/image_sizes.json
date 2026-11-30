@@ -226,5 +226,21 @@
   "https://images.vialoops.com/cmvjd4vsq0kyl0j3o5ns9yxlx/img/cmvjdvik00kvp0j48wustwqew.png": {
     "width": 1200,
     "height": 600
+  },
+  "https://theterminalthursday.com/img/issues/011/header_halloween.jpg": {
+    "width": 1101,
+    "height": 416
+  },
+  "https://theterminalthursday.com/img/issues/011/openbao_og.png": {
+    "width": 1200,
+    "height": 600
+  },
+  "https://theterminalthursday.com/img/issues/011/opentofu_og.png": {
+    "width": 1200,
+    "height": 600
+  },
+  "https://theterminalthursday.com/img/issues/011/valkey_og.png": {
+    "width": 1200,
+    "height": 600
   }
 }
