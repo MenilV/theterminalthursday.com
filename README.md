@@ -3,7 +3,7 @@
 Source for [theterminalthursday.com](https://theterminalthursday.com). It's a weekly newsletter about open-source projects, tools and maintainers, presented as a Windows 95 / UNIX desktop.
 
 - **Stack:** React 19, Vite, [react-markdown](https://github.com/remarkjs/react-markdown) for issue pages, Oxlint
-- **Hosting:** Cloudflare Pages, serving the static `dist/` build
+- **Hosting:** Cloudflare Pages, serving the static `dist/` build. One Pages Function (`functions/_middleware.js`) answers `Accept: text/markdown` on `/`, `/archive` and `/archive/<id>` with the Markdown copy (`llms.txt` or the issue's `.md`); `public/_routes.json` keeps it off every other path
 - **Newsletter:** signups go to a [Loops](https://loops.so) form
 
 ## Development
@@ -14,6 +14,7 @@ npm run dev       # local dev server
 npm run lint      # oxlint
 npm run build     # full production build into dist/
 npm run preview   # serve dist/ locally
+npx wrangler@4 pages dev dist   # serve dist/ with the Pages Function and _headers, after a build
 ```
 
 ## How the build works
@@ -55,4 +56,5 @@ src/components/   desktop windows: Archive, IssueReader, Newsletter, CliTerminal
 src/data/         posts.json (issue list) and the generated search_index.json
 src/utils/        shared helpers (page meta, …)
 scripts/          build-time generators
+functions/        Pages Function: Markdown for Accept: text/markdown
 ```
