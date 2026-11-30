@@ -44,7 +44,7 @@ The outputs of steps 1–3 are committed, so re-run the build and commit them wh
    | `publishDate` | `"2026-10-29T07:20:00+02:00"` | optional; hides the issue in the UI until then |
 
 3. Bump `version` in `package.json`. The footer, SYSMON widget and CLI banner all read it.
-4. Run `npm run build` and commit the regenerated `rss.xml`, `sitemap.xml` and `search_index.json`.
+4. Run `npm run build` and commit the regenerated `rss.xml`, `sitemap.xml` and `search_index.json`. The build fails if an image in the issue is on a host that `img-src` in `public/_headers` doesn't allow, since the site would show it broken: add the host there, or copy the image into `public/img/issues/<id>/` and link to that.
 
 `publishDate` only hides the issue in the UI. The markdown file is public as soon as it's deployed. The RSS feed, sitemap, search index and pre-rendered page are built ahead of time, so they only include the issue after a build that runs once `publishDate` has passed.
 
