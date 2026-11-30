@@ -1,6 +1,6 @@
 // Fails the build if an inline <script> or <style> in dist/ isn't allowed by a hash in the
 // Content-Security-Policy in public/_headers. Without this, editing an inline snippet (the
-// Clarity tag, the theme bootstrap) would silently get it blocked once the CSP is enforced.
+// Clarity tag, the theme bootstrap) would silently get it blocked in production.
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
@@ -9,11 +9,11 @@ import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.join(__dirname, '../dist');
 
-// The policy that lists script-src, in either the enforcing or the Report-Only header
+// The enforcing policy; a Report-Only header (e.g. one trialling a stricter policy) blocks nothing
 const headers = fs.readFileSync(path.join(distDir, '_headers'), 'utf-8');
-const policy = headers.split('\n').find(line => /^\s*Content-Security-Policy(-Report-Only)?:.*script-src/.test(line));
+const policy = headers.split('\n').find(line => /^\s*Content-Security-Policy:.*script-src/.test(line));
 if (!policy) {
-  console.error('check_csp: no Content-Security-Policy with script-src found in public/_headers');
+  console.error('check_csp: no enforcing Content-Security-Policy with script-src found in public/_headers');
   process.exit(1);
 }
 const allowed = (directive) => policy.match(new RegExp(`${directive} ([^;]*)`))?.[1].split(/\s+/) ?? [];

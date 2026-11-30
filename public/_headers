@@ -1,7 +1,6 @@
 /*
   Strict-Transport-Security: max-age=31536000
-  Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'self'
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-HdhaeiHlx1X/66WpEOvsMDBKAECEQ8tMeTyPikniruU=' 'sha256-uocaoTeyq0LbaVAqpUaWfiUGvFrUzhxinlzaLM0QHXg=' https://www.clarity.ms https://*.clarity.ms https://c.bing.com; style-src 'self' 'sha256-YgJMjRPdsnclG9PshyKaP8vi3uX0mUbaHcVcIoF44Ao='; img-src 'self' https://images.vialoops.com https://github.com https://avatars.githubusercontent.com https://*.clarity.ms https://c.bing.com; font-src 'self'; connect-src 'self' https://app.loops.so https://*.clarity.ms https://c.bing.com; form-action 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo=' 'sha256-HdhaeiHlx1X/66WpEOvsMDBKAECEQ8tMeTyPikniruU=' 'sha256-uocaoTeyq0LbaVAqpUaWfiUGvFrUzhxinlzaLM0QHXg=' https://www.clarity.ms https://*.clarity.ms https://c.bing.com https://static.cloudflareinsights.com; style-src 'self' 'sha256-YgJMjRPdsnclG9PshyKaP8vi3uX0mUbaHcVcIoF44Ao='; img-src 'self' https://images.vialoops.com https://github.com https://avatars.githubusercontent.com https://*.clarity.ms https://c.bing.com; font-src 'self'; connect-src 'self' https://app.loops.so https://*.clarity.ms https://c.bing.com; form-action 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 
@@ -17,3 +16,15 @@
 # Point search engines at the page, so the .md isn't reported as a duplicate.
 /archive/:id.md
   Link: <https://theterminalthursday.com/archive/:id>; rel="canonical"
+
+# Chrome shows raw XML in a viewer that styles itself with inline <style> and a data: image,
+# which the full policy above blocks, so a click on RSS_FEED.XML would show an unstyled wall
+# of text. These files run no scripts and load nothing, so they keep the minimal policy.
+# "!" drops the header set by /* before this rule sets its own.
+/rss.xml
+  ! Content-Security-Policy
+  Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'self'
+
+/sitemap.xml
+  ! Content-Security-Policy
+  Content-Security-Policy: frame-ancestors 'none'; object-src 'none'; base-uri 'self'
