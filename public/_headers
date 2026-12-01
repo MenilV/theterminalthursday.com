@@ -12,6 +12,13 @@
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
+# The homepage tells agents where the machine-readable copies are, without them parsing
+# the HTML (RFC 8288): llms.txt indexes every issue as Markdown, and the feed has full text.
+# "/" matches the homepage only.
+/
+  Link: </llms.txt>; rel="describedby"
+  Link: </rss.xml>; rel="alternate"; type="application/rss+xml"; title="The Terminal Thursday"
+
 # Each issue's Markdown copy (linked from llms.txt) is the same text as its web page.
 # Point search engines at the page, so the .md isn't reported as a duplicate.
 /archive/:id.md
