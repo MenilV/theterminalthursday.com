@@ -1,5 +1,12 @@
 [
   {
+    "id": "016",
+    "date": "12-03-2026",
+    "title": "REWRITTEN_IN_RUST",
+    "description": "Python and JavaScript tooling, coreutils and sudo are being rebuilt in Rust: what's real, what's hype, and what to switch today—featuring uv, Biome, and Oxc.",
+    "category": "OSS"
+  },
+  {
     "id": "015",
     "date": "11-26-2026",
     "title": "THE_LOAD_BEARING_REPOS",
