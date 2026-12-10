@@ -1,5 +1,12 @@
 [
   {
+    "id": "017",
+    "date": "12-10-2026",
+    "title": "THE_PACKET_WHISPERERS",
+    "description": "Tracing routes, watching traffic, and decrypting HTTP when the dashboards are green but the app is slow—featuring Trippy, Sniffnet, and mitmproxy.",
+    "category": "OSS"
+  },
+  {
     "id": "016",
     "date": "12-03-2026",
     "title": "REWRITTEN_IN_RUST",
