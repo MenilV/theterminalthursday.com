@@ -1,5 +1,12 @@
 [
   {
+    "id": "018",
+    "date": "12-17-2026",
+    "title": "THE_DOCKER_DEFECTORS",
+    "description": "Daemonless, rootless and VM-per-container ways to run containers without Docker Desktop—featuring Podman, Apple container, and Lima.",
+    "category": "OSS"
+  },
+  {
     "id": "017",
     "date": "12-10-2026",
     "title": "THE_PACKET_WHISPERERS",
